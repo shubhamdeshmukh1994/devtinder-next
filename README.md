@@ -1,0 +1,24 @@
+# DevTinder (Next.js)
+
+One Next.js app: pages and API together. Uses the same MongoDB collections as the Express app.
+
+## Run locally
+
+1. Copy `.env.example` to `.env.local` and fill it in.
+2. Start Redis: `docker start devtinder-redis`
+3. `npm install`, then `npm run dev`
+
+`next dev` cannot upgrade WebSockets, so chat checks for new messages every 3 seconds instead.
+For instant delivery, run with the Vercel CLI:
+
+    npm i -g vercel
+    vercel link
+    vercel dev
+
+## Deploy to Vercel
+
+1. Push this folder to a Git repository and import it in Vercel.
+2. Add `DB_CONNECTION_SECRET`, `JWT_SECRET` and `REDIS_URL` (the `rediss://` URL from Upstash)
+   in Project Settings, Environment Variables. Do not set `DNS_SERVERS`.
+3. Keep Fluid compute enabled (needed for WebSockets).
+4. In MongoDB Atlas, Network Access must allow Vercel's IP addresses, which change.
