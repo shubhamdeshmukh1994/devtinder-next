@@ -40,7 +40,8 @@ async function rateLimit(req: NextRequest) {
   if (count > 100) fail(429, "Too many requests");
 }
 
-function handleError(err: unknown) {
+// Turns any thrown error into a JSON response. Routes not using the wrappers below call it directly.
+export function handleError(err: unknown) {
   if (err instanceof HttpError) {
     return NextResponse.json({ message: err.message }, { status: err.status });
   }
@@ -75,5 +76,12 @@ export function authRoute(fn: (req: NextRequest, user: CurrentUser, params: Para
     const user = await getCurrentUser(req);
     if (!user) fail(401, "Please log in");
     return fn(req, user!, params);
+  });
+}
+
+export function adminRoute(fn: (req: NextRequest, admin: CurrentUser, params: Params) => Promise<Response>) {
+  return authRoute(async (req, user, params) => {
+    if (user.isAdmin !== true) fail(403, "Admins only");
+    return fn(req, user, params);
   });
 }

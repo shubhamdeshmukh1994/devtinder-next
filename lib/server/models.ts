@@ -15,6 +15,8 @@ const userSchema = new Schema(
     interests: { type: [String], default: [] },
     skills: { type: [String] },
     education: { type: String },
+    // Set by hand in the database; no API accepts it
+    isAdmin: { type: Boolean, default: false },
   },
   { timestamps: true },
 );

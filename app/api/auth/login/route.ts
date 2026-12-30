@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { setAuthCookie } from "@/lib/server/auth";
 import { body, fail, publicRoute } from "@/lib/server/http";
 import { User } from "@/lib/server/models";
-import { toPublicUser } from "@/lib/server/users";
+import { toSessionUser } from "@/lib/server/users";
 
 export const POST = publicRoute(async (req) => {
   const { emailId, password } = await body(req);
@@ -13,7 +13,7 @@ export const POST = publicRoute(async (req) => {
   // Same message for both cases, so emails cannot be probed
   if (!user || !(await bcrypt.compare(password as string, user.password))) fail(401, "Invalid credentials");
 
-  const res = NextResponse.json({ user: toPublicUser(user) });
+  const res = NextResponse.json({ user: toSessionUser(user) });
   setAuthCookie(res, String(user!._id));
   return res;
 });

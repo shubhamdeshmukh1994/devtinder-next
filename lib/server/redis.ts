@@ -14,10 +14,16 @@ async function connect() {
 }
 
 export function getRedis() {
-  return (globalForRedis.redis ??= connect());
+  return (globalForRedis.redis ??= connect().catch((err) => {
+    globalForRedis.redis = undefined;
+    throw err;
+  }));
 }
 
 // A subscribed connection cannot run other commands, so it is kept separate
 export function getSubscriber() {
-  return (globalForRedis.subscriber ??= connect());
+  return (globalForRedis.subscriber ??= connect().catch((err) => {
+    globalForRedis.subscriber = undefined;
+    throw err;
+  }));
 }

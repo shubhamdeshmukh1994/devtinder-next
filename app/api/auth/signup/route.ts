@@ -4,7 +4,7 @@ import validator from "validator";
 import { setAuthCookie } from "@/lib/server/auth";
 import { body, fail, publicRoute } from "@/lib/server/http";
 import { User } from "@/lib/server/models";
-import { avatarUrl, toPublicUser } from "@/lib/server/users";
+import { avatarUrl, toSessionUser } from "@/lib/server/users";
 
 export const POST = publicRoute(async (req) => {
   const { firstName, lastName = "", emailId, password, age, gender } = await body(req);
@@ -28,7 +28,7 @@ export const POST = publicRoute(async (req) => {
     profilePicture: avatarUrl(firstName as string, lastName as string),
   });
 
-  const res = NextResponse.json({ user: toPublicUser(user) });
+  const res = NextResponse.json({ user: toSessionUser(user) });
   setAuthCookie(res, String(user._id));
   return res;
 });

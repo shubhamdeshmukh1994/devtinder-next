@@ -15,6 +15,14 @@ For instant delivery, run with the Vercel CLI:
     vercel link
     vercel dev
 
+## Admin pages
+
+Admins can list, create and edit users at `/admin/users`. No page or API can make someone an admin.
+Set the flag by hand on that user's document in the `users` collection (Atlas, Browse Collections),
+adding the field as a Boolean, then reload the app:
+
+    isAdmin: true
+
 ## Deploy to Vercel
 
 1. Push this folder to a Git repository and import it in Vercel.

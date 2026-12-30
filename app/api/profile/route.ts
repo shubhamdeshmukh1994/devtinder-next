@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import { authRoute, body, fail } from "@/lib/server/http";
-import { toPublicUser } from "@/lib/server/users";
+import { toSessionUser } from "@/lib/server/users";
 
 const EDITABLE = ["firstName", "lastName", "age", "gender", "profilePicture", "about"];
 
-export const GET = authRoute(async (_req, user) => NextResponse.json({ user: toPublicUser(user) }));
+export const GET = authRoute(async (_req, user) => NextResponse.json({ user: toSessionUser(user) }));
 
 export const PATCH = authRoute(async (req, user) => {
   const data = await body(req);
@@ -16,5 +16,5 @@ export const PATCH = authRoute(async (req, user) => {
 
   user.set(data);
   await user.save();
-  return NextResponse.json({ user: toPublicUser(user) });
+  return NextResponse.json({ user: toSessionUser(user) });
 });

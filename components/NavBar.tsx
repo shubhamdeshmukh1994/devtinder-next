@@ -22,6 +22,11 @@ export default function NavBar() {
       </div>
       {user && (
         <div className="flex-none gap-2">
+          {user.isAdmin && (
+            <Link href="/admin/users" className="btn btn-primary btn-sm">
+              Admin Panel
+            </Link>
+          )}
           <div>Welcome, {user.firstName}</div>
           <div className="dropdown dropdown-end mx-5 flex">
             <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar">

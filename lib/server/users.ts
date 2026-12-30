@@ -20,3 +20,8 @@ export function toPublicUser(user: any): PublicUser {
     profilePicture: user.profilePicture || avatarUrl(user.firstName, user.lastName),
   };
 }
+
+// For responses about the logged-in user themself; other people never see isAdmin
+export function toSessionUser(user: any): PublicUser {
+  return { ...toPublicUser(user), isAdmin: user.isAdmin === true };
+}
