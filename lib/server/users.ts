@@ -23,5 +23,10 @@ export function toPublicUser(user: any): PublicUser {
 
 // For responses about the logged-in user themself; other people never see isAdmin
 export function toSessionUser(user: any): PublicUser {
-  return { ...toPublicUser(user), isAdmin: user.isAdmin === true };
+  return {
+    ...toPublicUser(user),
+    isAdmin: user.isAdmin === true,
+    education: user.education ?? "",
+    interests: user.interests ? [...user.interests] : [],
+  };
 }

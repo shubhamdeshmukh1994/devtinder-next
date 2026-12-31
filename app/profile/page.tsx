@@ -1,10 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import ResumeUpload from "@/components/ResumeUpload";
 import UserCard from "@/components/UserCard";
 import { api } from "@/lib/client/api";
 import { setUser, useAppDispatch, useAppSelector } from "@/lib/client/store";
 import type { PublicUser } from "@/lib/types";
+
+const toList = (text: string) => text.split(",").map((s) => s.trim()).filter(Boolean);
 
 export default function ProfilePage() {
   const user = useAppSelector((state) => state.user);
@@ -19,6 +22,9 @@ function EditProfile({ user }: { user: PublicUser }) {
     age: String(user.age ?? ""),
     gender: user.gender ?? "",
     about: user.about ?? "",
+    skills: (user.skills ?? []).join(", "),
+    education: user.education ?? "",
+    interests: (user.interests ?? []).join(", "),
   });
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
@@ -41,7 +47,12 @@ function EditProfile({ user }: { user: PublicUser }) {
     setError("");
     if (!form.age) return setError("Age is required.");
     try {
-      const res = await api<{ user: PublicUser }>("/api/profile", "PATCH", { ...form, age: Number(form.age) });
+      const res = await api<{ user: PublicUser }>("/api/profile", "PATCH", {
+        ...form,
+        age: Number(form.age),
+        skills: toList(form.skills),
+        interests: toList(form.interests),
+      });
       dispatch(setUser(res.user));
       setSaved(true);
       setTimeout(() => setSaved(false), 3000);
@@ -55,19 +66,36 @@ function EditProfile({ user }: { user: PublicUser }) {
       <div className="card bg-base-300 w-96 shadow-xl">
         <div className="card-body">
           <h2 className="card-title justify-center">Edit Profile</h2>
+          {user.isAdmin && (
+            <ResumeUpload
+              onRead={(found) =>
+                // A field the resume did not have keeps its current value
+                setForm((current) => ({
+                  ...current,
+                  skills: found.skills.join(", ") || current.skills,
+                  interests: found.interests.join(", ") || current.interests,
+                  education: found.education || current.education,
+                  about: found.about || current.about,
+                }))
+              }
+            />
+          )}
           {field("firstName", "First Name")}
           {field("lastName", "Last Name")}
           {field("profilePicture", "Photo URL")}
           {field("age", "Age")}
           {field("gender", "Gender")}
           {field("about", "About")}
+          {field("skills", "Skills (separated by commas)")}
+          {field("education", "Education")}
+          {field("interests", "Interests (separated by commas)")}
           <p className="text-red-500">{error}</p>
           <div className="card-actions justify-center m-2">
             <button className="btn btn-primary" onClick={save}>Save Profile</button>
           </div>
         </div>
       </div>
-      <UserCard user={{ ...user, ...form, age: Number(form.age) || undefined }} />
+      <UserCard user={{ ...user, ...form, age: Number(form.age) || undefined, skills: toList(form.skills), interests: toList(form.interests) }} />
       {saved && (
         <div className="toast toast-top toast-center">
           <div className="alert alert-success">

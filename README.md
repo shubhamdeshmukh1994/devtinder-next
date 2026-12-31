@@ -23,6 +23,12 @@ adding the field as a Boolean, then reload the app:
 
     isAdmin: true
 
+## Resume upload
+
+Admins can upload a PDF resume on the profile page to fill in the form. It uses Claude on Amazon Bedrock and
+needs the four `BEDROCK_` settings from `.env.example`, both locally and in Vercel. Nothing is saved until
+**Save Profile**, and the file is not kept. Limits: 4 MB, 10 uploads a day.
+
 ## Deploy to Vercel
 
 1. Push this folder to a Git repository and import it in Vercel.

@@ -9,6 +9,8 @@ export type PublicUser = {
   skills?: string[];
   // Only present on the logged-in user's own record
   isAdmin?: boolean;
+  education?: string;
+  interests?: string[];
 };
 
 export type AdminUser = {
@@ -34,3 +36,5 @@ export type ChatMessage = {
   text: string;
   createdAt: string;
 };
+
+export type ResumeFields = { skills: string[]; education: string; interests: string[]; about: string };
